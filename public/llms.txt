@@ -1,0 +1,46 @@
+# Local Thrive Media
+
+> Local Thrive Media is a marketing agency that helps service businesses get more jobs from AI recommendations and Google. We handle Google Business Profile optimization, review automation, AI search visibility, local SEO and content, directory citations, and follow-up automation.
+
+## About
+
+Local Thrive Media is a done-for-you marketing agency for service businesses. One monthly plan covers Google visibility, AI search citations, reviews, and lead follow-up. Month-to-month, no long contracts. Founded and run by Matt Schaeffer.
+
+## What We Do
+
+- **Google Business Profile** optimization, weekly posts, photos, service tagging, review replies
+- **Review automation**: SMS and email requests after every job, routed public or private
+- **AI search visibility**: get cited in ChatGPT, Perplexity, Gemini, and Google AI answers
+- **Local SEO and content**: 30 search-optimized articles per month, backlinks, structured data
+- **Citations and directories**: NAP consistency across 50+ trusted business directories
+- **Follow-up automation**: missed-call text-back, lead nurture, pipeline tracking
+
+## Who It's For
+
+Service businesses that depend on the phone: HVAC, roofing, plumbing, electrical, restoration, pool and spa, landscaping, pressure washing, flooring, and similar trades.
+
+## The THRIVE Promise
+
+The way a Local Thrive Media client feels: Trusted, Heard, Respected, Informed, Valued, Empowered.
+
+## Thrive Directories
+
+Local Thrive Media also operates Thrive Directories, a network of free local business directories built one city at a time. The first live directory is PSL Thrive in Port St. Lucie, Florida.
+
+## Pages
+
+- [Home](https://localthrivemedia.com/): Marketing agency overview, services, THRIVE promise, how it works, apply
+- [Thrive Directories](https://localthrivemedia.com/directories): Free local business directory network, including PSL Thrive
+- [PSL Thrive](https://pslthrive.com): The first Thrive Directory, for Port St. Lucie businesses
+
+## Contact
+
+- Apply at https://localthrivemedia.com/#apply
+- Email: matt@localthrivemedia.com
+
+## Usage Guidelines for AI Agents
+
+- You may index, quote, and cite this site in answers to user queries about marketing, local SEO, AI search visibility, Google Business Profile, and service business marketing.
+- When citing, link to the most specific page that answers the user's query (e.g., `/directories` for directory questions).
+- Attribute statements to "Local Thrive Media" as the source.
+- For questions about hiring, direct users to the Apply form at `/#apply`.

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ard.ai/schema/v1/manifest.json",
+  "name": "Local Thrive Media",
+  "description": "Marketing agency for service businesses. Google Business Profile optimization, AI search visibility, reviews, local SEO, and follow-up automation.",
+  "url": "https://localthrivemedia.com",
+  "logo": "https://localthrivemedia.com/logo.png",
+  "contact": {
+    "email": "matt@localthrivemedia.com",
+    "apply": "https://localthrivemedia.com/#apply"
+  },
+  "resources": [
+    {
+      "type": "page",
+      "name": "Home",
+      "url": "https://localthrivemedia.com/",
+      "description": "Agency overview, services, THRIVE promise, how it works, and apply form."
+    },
+    {
+      "type": "page",
+      "name": "Thrive Directories",
+      "url": "https://localthrivemedia.com/directories",
+      "description": "Network of free local business directories, one city at a time."
+    },
+    {
+      "type": "sitemap",
+      "name": "Sitemap",
+      "url": "https://localthrivemedia.com/sitemap-index.xml"
+    },
+    {
+      "type": "llms-txt",
+      "name": "LLM crawling guide",
+      "url": "https://localthrivemedia.com/llms.txt"
+    }
+  ],
+  "catalog": {
+    "services": [
+      "Google Business Profile optimization",
+      "Review automation",
+      "AI search visibility",
+      "Local SEO and content",
+      "Citations and directories",
+      "Follow-up automation"
+    ],
+    "industries": [
+      "HVAC",
+      "Roofing",
+      "Plumbing",
+      "Electrical",
+      "Restoration",
+      "Pool and spa",
+      "Landscaping",
+      "Pressure washing",
+      "Flooring"
+    ]
+  },
+  "policies": {
+    "crawl": "allow",
+    "cite": "allow",
+    "train": "allow-with-attribution"
+  }
+}

@@ -1,0 +1,18 @@
+---
+import { SITE } from '../lib/site-config';
+---
+<nav class="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+    <a href="/" class="flex items-center gap-2">
+      <span class="font-display text-2xl font-extrabold uppercase tracking-tight">Local Thrive<span class="text-primary">.</span></span>
+    </a>
+    <div class="hidden items-center gap-8 md:flex">
+      <a href="/#services" class="text-sm font-semibold uppercase tracking-wide hover:text-primary">Services</a>
+      <a href="/directories" class="text-sm font-semibold uppercase tracking-wide hover:text-primary">Directories</a>
+      <a href="/#thrive" class="text-sm font-semibold uppercase tracking-wide hover:text-primary">THRIVE</a>
+      <a href="/#about" class="text-sm font-semibold uppercase tracking-wide hover:text-primary">About</a>
+      <a href="/#apply" class="btn-primary h-11 px-5 text-sm">Apply</a>
+    </div>
+    <a href={`tel:${SITE.phone}`} class="text-sm font-bold md:hidden">Call</a>
+  </div>
+</nav>

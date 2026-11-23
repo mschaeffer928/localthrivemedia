@@ -1,0 +1,49 @@
+---
+---
+<form class="space-y-5" method="post" action="#">
+  <div class="grid gap-5 md:grid-cols-2">
+    <label class="block">
+      <span class="text-sm font-semibold">Your name</span>
+      <input type="text" name="name" required class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold">Business name</span>
+      <input type="text" name="business" required class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+    </label>
+  </div>
+  <div class="grid gap-5 md:grid-cols-2">
+    <label class="block">
+      <span class="text-sm font-semibold">Phone</span>
+      <input type="tel" name="phone" required class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+    </label>
+    <label class="block">
+      <span class="text-sm font-semibold">Email</span>
+      <input type="email" name="email" required class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+    </label>
+  </div>
+  <label class="block">
+    <span class="text-sm font-semibold">What do you do?</span>
+    <select name="trade" class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+      <option>HVAC</option>
+      <option>Roofing</option>
+      <option>Plumbing</option>
+      <option>Electrical</option>
+      <option>Restoration</option>
+      <option>Pool / Spa</option>
+      <option>Landscaping</option>
+      <option>Pressure washing</option>
+      <option>Flooring</option>
+      <option>Other home service</option>
+    </select>
+  </label>
+  <label class="block">
+    <span class="text-sm font-semibold">Where are you located?</span>
+    <input type="text" name="city" placeholder="City, State" class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+  </label>
+  <label class="block">
+    <span class="text-sm font-semibold">What is your biggest problem right now?</span>
+    <textarea name="message" rows="4" class="mt-2 w-full rounded-md border border-border bg-background px-4 py-3 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+  </label>
+  <button type="submit" class="btn-primary w-full">Apply Now</button>
+  <p class="text-xs text-muted-foreground">We reply within one business day.</p>
+</form>

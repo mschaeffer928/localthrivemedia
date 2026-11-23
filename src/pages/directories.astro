@@ -1,0 +1,227 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../lib/site-config';
+
+const TITLE = 'Thrive Directories | Local Thrive Media';
+const DESC = 'Thrive Directories is a network of free local business directories built city by city. Starting with PSL Thrive in Port St. Lucie.';
+
+const whatYouGet = [
+  { t: 'A free profile', b: 'Your business name, what you do, your phone, your website, your hours. Live the day we approve you.' },
+  { t: 'Photos and story', b: 'Not just a listing. Your story in your words, with the photos that show the work.' },
+  { t: 'Verified badge', b: 'Every business is checked by a human. The badge tells visitors you are real and active.' },
+  { t: 'Community events', b: 'Tagged to neighborhoods and events people already search for in your city.' },
+  { t: 'Reviews that count', b: 'Linked to your Google profile so every star helps your main business too.' },
+  { t: 'No monthly fee', b: 'The free tier is actually free. Upgrades exist if you want them. Most never need one.' },
+];
+
+const directories = [
+  {
+    name: 'PSL Thrive',
+    city: 'Port St. Lucie',
+    status: 'Live',
+    url: 'https://pslthrive.com',
+    tagline: 'The front page of Port St. Lucie.',
+    description: 'A directory and city feed for Port St. Lucie businesses, events, and neighborhoods. First launched. Growing weekly.',
+  },
+];
+
+const soon = ['Stuart', 'Jensen Beach', 'Vero Beach', 'Fort Pierce'];
+---
+
+<Layout title={TITLE} description={DESC}>
+  <Nav />
+  <main>
+
+    <!-- Hero -->
+    <section class="border-b border-border">
+      <div class="mx-auto max-w-6xl px-5 pb-20 pt-16 md:pb-32 md:pt-28">
+        <p class="enter text-xs font-bold uppercase tracking-[0.25em] text-primary">A Local Thrive Media Project</p>
+        <h1 class="enter mt-6 font-display text-6xl font-extrabold uppercase leading-[0.88] tracking-tight sm:text-8xl lg:text-[9rem]" style="animation-delay: 0.1s; opacity: 0;">
+          Thrive<br /><span class="text-primary">Directories.</span>
+        </h1>
+        <p class="enter mt-8 max-w-xl text-lg leading-8 text-muted-foreground md:text-xl" style="animation-delay: 0.3s; opacity: 0;">
+          A free local business directory for every city. Built one place at a time. Owned by the community it serves.
+        </p>
+        <div class="enter mt-10 flex flex-col gap-3 sm:flex-row" style="animation-delay: 0.45s; opacity: 0;">
+          <a href="#live" class="btn-primary">See the Directories</a>
+          <a href="#get-listed" class="btn-outline">Get Listed</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- What it is -->
+    <section class="bg-surface-dark">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+        <h2 class="reveal font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+          Google sends them. <span class="text-primary">We send them to you.</span>
+        </h2>
+        <p class="reveal mt-6 max-w-2xl text-lg leading-8 opacity-80">
+          When people search "best plumber in [city]" or "coffee shop near me," they land on directories. Yelp. Angi. BBB. All built outside your city, by people who do not live there. Thrive Directories is the opposite. Local. Owned here. Built for the business owners we actually drink coffee with.
+        </p>
+        <div class="reveal mt-14 grid gap-5 md:grid-cols-3">
+          <div class="rounded-lg border border-white/15 p-7 lift">
+            <span class="font-display text-5xl font-extrabold text-primary">01</span>
+            <h3 class="mt-4 text-xl font-bold">Local eyes see it first.</h3>
+            <p class="mt-2 leading-7 opacity-70">The people who live, work, and spend here. Not strangers from three states away.</p>
+          </div>
+          <div class="rounded-lg border border-white/15 p-7 lift">
+            <span class="font-display text-5xl font-extrabold text-primary">02</span>
+            <h3 class="mt-4 text-xl font-bold">Every business is real.</h3>
+            <p class="mt-2 leading-7 opacity-70">A human checks every listing before it goes live. No ghost profiles. No fake accounts.</p>
+          </div>
+          <div class="rounded-lg border border-white/15 p-7 lift">
+            <span class="font-display text-5xl font-extrabold text-primary">03</span>
+            <h3 class="mt-4 text-xl font-bold">You keep your listing.</h3>
+            <p class="mt-2 leading-7 opacity-70">No bait and switch. The free tier stays free. You decide if you want more.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live directories -->
+    <section id="live" class="border-b border-border">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+        <h2 class="reveal font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+          Live now.
+        </h2>
+        <p class="reveal mt-5 max-w-xl text-lg text-muted-foreground">
+          One city at a time. Launched. Growing.
+        </p>
+        <div class="mt-14 grid gap-5 md:grid-cols-2">
+          {directories.map((d) => (
+            <a href={d.url} target="_blank" rel="noopener" class="reveal group relative overflow-hidden rounded-lg border border-border bg-background p-8 card-elevated">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">{d.city}</p>
+                  <h3 class="mt-2 font-display text-5xl font-extrabold uppercase leading-none">{d.name}</h3>
+                </div>
+                <span class="rounded-full border border-primary bg-primary/10 px-3 py-1 text-xs font-bold uppercase text-primary">{d.status}</span>
+              </div>
+              <p class="mt-6 font-display text-2xl font-bold">{d.tagline}</p>
+              <p class="mt-3 leading-7 text-muted-foreground">{d.description}</p>
+              <div class="mt-6 inline-flex items-center gap-2 font-bold uppercase tracking-wide text-primary group-hover:gap-3 transition-all">
+                Visit {d.url.replace('https://', '')} <span aria-hidden="true">→</span>
+              </div>
+            </a>
+          ))}
+          <div class="reveal rounded-lg border-2 border-dashed border-border p-8">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">Coming Soon</p>
+            <h3 class="mt-2 font-display text-5xl font-extrabold uppercase leading-none text-muted-foreground">Your city?</h3>
+            <p class="mt-6 leading-7 text-muted-foreground">
+              Next cities in line:
+            </p>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {soon.map((c) => (
+                <li class="rounded-md border border-border bg-secondary px-3 py-1.5 text-sm font-semibold">{c}</li>
+              ))}
+            </ul>
+            <p class="mt-6 text-sm text-muted-foreground">Want one in yours? <a href="#get-listed" class="font-bold text-primary underline-draw">Let us know.</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What you get -->
+    <section class="border-b border-border bg-secondary">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+        <h2 class="reveal font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+          What a listing gets you.
+        </h2>
+        <p class="reveal mt-5 max-w-xl text-lg text-muted-foreground">
+          The free tier is a real listing. Not a tease. Not a trial.
+        </p>
+        <div class="mt-14 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
+          {whatYouGet.map((f) => (
+            <div class="reveal bg-background p-8 transition-colors hover:bg-accent/40">
+              <div class="h-10 w-10 rounded-md bg-primary/15 flex items-center justify-center">
+                <span class="font-display text-xl font-extrabold text-primary">+</span>
+              </div>
+              <h3 class="mt-5 font-display text-2xl font-extrabold uppercase">{f.t}</h3>
+              <p class="mt-2 leading-7 text-muted-foreground">{f.b}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- How a city launches -->
+    <section class="bg-surface-dark">
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+        <h2 class="reveal font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+          How a new city <span class="text-primary">goes live.</span>
+        </h2>
+        <ol class="mt-14 grid gap-8 md:grid-cols-3">
+          <li class="reveal border-t-2 border-primary pt-6">
+            <span class="font-display text-6xl font-extrabold text-primary">1</span>
+            <h3 class="mt-3 font-display text-3xl font-extrabold uppercase">We pick a city.</h3>
+            <p class="mt-2 leading-7 opacity-70">One we know. One with room for a real community platform.</p>
+          </li>
+          <li class="reveal border-t-2 border-primary pt-6">
+            <span class="font-display text-6xl font-extrabold text-primary">2</span>
+            <h3 class="mt-3 font-display text-3xl font-extrabold uppercase">We seed it.</h3>
+            <p class="mt-2 leading-7 opacity-70">First 50 to 100 businesses listed for free. Real profiles. Real stories.</p>
+          </li>
+          <li class="reveal border-t-2 border-primary pt-6">
+            <span class="font-display text-6xl font-extrabold text-primary">3</span>
+            <h3 class="mt-3 font-display text-3xl font-extrabold uppercase">We open it.</h3>
+            <p class="mt-2 leading-7 opacity-70">The city sees it. Owners claim their listings. The directory grows weekly.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Get Listed CTA -->
+    <section id="get-listed" class="scroll-mt-20 border-b border-border">
+      <div class="mx-auto max-w-3xl px-5 py-20 text-center md:py-28">
+        <h2 class="reveal font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+          Get listed <span class="text-primary">for free.</span>
+        </h2>
+        <p class="reveal mt-5 text-lg text-muted-foreground">
+          Business in PSL? Head to PSL Thrive and claim your profile. In another city? Tell us. We may be coming next.
+        </p>
+        <div class="reveal mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <a href="https://pslthrive.com" target="_blank" rel="noopener" class="btn-primary">List on PSL Thrive</a>
+          <a href={`mailto:${SITE.email}?subject=Thrive Directory for my city`} class="btn-outline">Request Your City</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Back to LTM -->
+    <section class="bg-surface-dark">
+      <div class="mx-auto max-w-6xl px-5 py-20 text-center md:py-28">
+        <h2 class="reveal font-display text-5xl font-extrabold uppercase leading-[0.95] md:text-7xl">Want more than a listing?</h2>
+        <p class="reveal mx-auto mt-5 max-w-xl text-lg opacity-70">
+          Local Thrive Media handles Google, reviews, follow-up, and the whole marketing stack for service businesses. Done-for-you, monthly.
+        </p>
+        <div class="reveal mt-9"><a href="/#services" class="btn-primary">See the Services</a></div>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+
+  <div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-2 border-t border-border bg-background p-2 md:hidden">
+    <a href="https://pslthrive.com" target="_blank" rel="noopener" class="btn-primary h-12 text-sm">PSL Thrive</a>
+    <a href="#get-listed" class="btn-outline h-12 text-sm">Get Listed</a>
+  </div>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+      els.forEach((el, i) => {
+        el.style.transitionDelay = `${Math.min(i * 40, 240)}ms`;
+        io.observe(el);
+      });
+    });
+  </script>
+</Layout>

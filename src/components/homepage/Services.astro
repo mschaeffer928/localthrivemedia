@@ -1,0 +1,32 @@
+---
+const services = [
+  { t: 'Google Business Profile', b: 'Full optimization, weekly posts, and smart management so you show up when it matters.' },
+  { t: 'Reviews on Autopilot', b: 'Automated review requests after every job. Your reputation grows while you work.' },
+  { t: 'AI Search Visibility', b: 'Get found on ChatGPT, Perplexity, Gemini, and Google AI answers. This is where buyers go now.' },
+  { t: 'Local SEO & Content', b: '30 search-optimized articles a month. Backlinks. Real rankings. Steady traffic.' },
+  { t: 'Citations & Directories', b: 'Listed on 50+ trusted sites. Clean name, address, phone across the whole web.' },
+  { t: 'Follow-Up Automation', b: 'Missed call text-back. Lead nurture. Pipeline tracking. No lead goes cold.' },
+];
+---
+<section id="services" class="border-b border-border">
+  <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+    <h2 class="reveal font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+      Search Domination.
+    </h2>
+    <p class="reveal mt-5 max-w-xl text-lg text-muted-foreground">
+      Everything a local service business needs to own Google, AI search, and the first call.
+    </p>
+    <div class="mt-14 grid gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-2">
+      {services.map((s) => (
+        <div class="reveal bg-background p-8 transition-colors hover:bg-accent/40">
+          <div class="h-10 w-10 rounded-md bg-primary/15 flex items-center justify-center">
+            <span class="font-display text-xl font-extrabold text-primary">+</span>
+          </div>
+          <h3 class="mt-5 font-display text-3xl font-extrabold uppercase">{s.t}</h3>
+          <p class="mt-2 leading-7 text-muted-foreground">{s.b}</p>
+        </div>
+      ))}
+    </div>
+    <p class="reveal mt-10 font-medium">One plan. One team. One simple monthly report.</p>
+  </div>
+</section>

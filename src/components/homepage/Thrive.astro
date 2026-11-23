@@ -1,0 +1,32 @@
+---
+const thrive = [
+  { letter: 'T', word: 'Trusted', line: 'You get a partner who treats your business like their own.' },
+  { letter: 'H', word: 'Heard', line: 'Real conversations with a local team that listens first.' },
+  { letter: 'R', word: 'Respected', line: 'Your time matters. Your work matters. We show up that way.' },
+  { letter: 'I', word: 'Informed', line: 'Simple reports. Clear wins. No guessing where you stand.' },
+  { letter: 'V', word: 'Valued', line: 'You are not a ticket in a queue. You are the whole point.' },
+  { letter: 'E', word: 'Empowered', line: 'The tools, data, and confidence to run your business your way.' },
+];
+---
+<section id="thrive" class="border-b border-border bg-secondary">
+  <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+    <p class="reveal text-xs font-bold uppercase tracking-[0.25em] text-primary">What THRIVE Means</p>
+    <h2 class="reveal mt-5 font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+      How you feel <span class="text-primary">when you work with us.</span>
+    </h2>
+    <p class="reveal mt-5 max-w-xl text-lg text-muted-foreground">
+      Most agencies make you feel ignored. THRIVE is the opposite.
+    </p>
+    <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {thrive.map((t) => (
+        <div class="reveal rounded-lg border border-border bg-background p-7 card-elevated">
+          <div class="flex items-baseline gap-3">
+            <span class="font-display text-7xl font-extrabold leading-none text-primary">{t.letter}</span>
+            <span class="font-display text-3xl font-extrabold uppercase">{t.word}</span>
+          </div>
+          <p class="mt-4 leading-7 text-muted-foreground">{t.line}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+const problems = [
+  { t: 'Customers cannot find you.', b: 'When someone needs what you sell, they search. If you are not there, your competitor gets the call.' },
+  { t: 'Customers do not trust you yet.', b: 'Few reviews, an outdated website, no recent activity. People pick the business that looks established.' },
+  { t: 'Leads slip through the cracks.', b: 'Missed calls, slow follow-up, no system. Money you already earned walks out the door.' },
+];
+---
+<section class="bg-surface-dark">
+  <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+    <h2 class="reveal font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+      You are great at what you do. <span class="text-primary">Getting found is the hard part.</span>
+    </h2>
+    <div class="mt-14 grid gap-5 md:grid-cols-3">
+      {problems.map((p, i) => (
+        <div class="reveal rounded-lg border border-white/15 p-7 lift">
+          <span class="font-display text-5xl font-extrabold text-primary">0{i + 1}</span>
+          <h3 class="mt-4 text-xl font-bold">{p.t}</h3>
+          <p class="mt-2 leading-7 opacity-70">{p.b}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

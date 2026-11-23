@@ -1,0 +1,17 @@
+---
+const trades = ['HVAC', 'Roofing', 'Plumbing', 'Electrical', 'Restoration', 'Pool & Spa', 'Landscaping', 'Pressure Washing', 'Flooring'];
+---
+<section class="border-b border-border">
+  <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+    <h2 class="reveal font-display text-5xl font-extrabold uppercase leading-[0.95] tracking-tight md:text-7xl">
+      Built for service businesses that live and die by the phone.
+    </h2>
+    <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {trades.map((trade) => (
+        <div class="reveal rounded-lg border border-border p-5 lift hover:border-primary">
+          <p class="font-display text-2xl font-extrabold uppercase">{trade}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

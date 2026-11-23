@@ -4,9 +4,14 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  keywords?: string;
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  keywords = 'marketing agency, local marketing, google business profile, GBP optimization, AI search visibility, local SEO, review management, service business marketing, HVAC marketing, roofing marketing, plumbing marketing, electrician marketing',
+} = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 ---
 
@@ -20,14 +25,23 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
     <link rel="canonical" href={canonicalURL} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="author" content="Local Thrive Media" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="Local Thrive Media" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#4FAE72" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
     <slot />

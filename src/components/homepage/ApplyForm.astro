@@ -264,11 +264,12 @@ const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR
       btnSubmit.disabled = true;
       btnSubmit.textContent = 'Sending...';
       try {
+        const body = new URLSearchParams();
+        Object.entries(data).forEach(([k, v]) => body.append(k, v));
         await fetch(webhook, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
+          body,
         });
         root.querySelectorAll(':scope > div:not(#survey-success), form').forEach((el) => el.classList.add('hidden'));
         successEl.classList.remove('hidden');

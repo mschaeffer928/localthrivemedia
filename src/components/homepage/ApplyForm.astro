@@ -1,68 +1,237 @@
 ---
 const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR/webhook-trigger/39b85e92-6a11-4c45-96c2-c972a89df395';
 ---
-<form id="apply-form" class="space-y-5" data-webhook={WEBHOOK}>
-  <div class="grid gap-5 md:grid-cols-2">
-    <label class="block">
-      <span class="text-sm font-semibold">Your name</span>
-      <input type="text" name="name" required class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
-    </label>
-    <label class="block">
-      <span class="text-sm font-semibold">Business name</span>
-      <input type="text" name="business" required class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
-    </label>
+<div id="apply-survey" data-webhook={WEBHOOK}>
+  <!-- Progress bar -->
+  <div class="mb-8">
+    <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <span id="step-label">Step 1 of 5</span>
+      <span id="step-percent">20%</span>
+    </div>
+    <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-border">
+      <div id="step-bar" class="h-full bg-primary transition-all duration-500" style="width: 20%"></div>
+    </div>
   </div>
-  <div class="grid gap-5 md:grid-cols-2">
-    <label class="block">
-      <span class="text-sm font-semibold">Phone</span>
-      <input type="tel" name="phone" required class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
-    </label>
-    <label class="block">
-      <span class="text-sm font-semibold">Email</span>
-      <input type="email" name="email" required class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
-    </label>
+
+  <form id="apply-form" class="space-y-6" novalidate>
+    <!-- Step 1: Name + Business -->
+    <div class="survey-step" data-step="1">
+      <h3 class="font-display text-3xl font-extrabold uppercase leading-tight tracking-tight md:text-4xl">Let's start with the basics.</h3>
+      <p class="mt-2 text-sm text-muted-foreground">Who are you and what's your business called?</p>
+      <div class="mt-8 space-y-5">
+        <label class="block">
+          <span class="text-sm font-semibold">Your name</span>
+          <input type="text" name="name" required autocomplete="name" class="survey-input mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Business name</span>
+          <input type="text" name="business" required autocomplete="organization" class="survey-input mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 2: Trade -->
+    <div class="survey-step hidden" data-step="2">
+      <h3 class="font-display text-3xl font-extrabold uppercase leading-tight tracking-tight md:text-4xl">What do you do?</h3>
+      <p class="mt-2 text-sm text-muted-foreground">Pick the one that fits best.</p>
+      <div class="mt-8 grid grid-cols-2 gap-3" id="trade-choices">
+        <button type="button" class="trade-chip" data-value="HVAC">HVAC</button>
+        <button type="button" class="trade-chip" data-value="Roofing">Roofing</button>
+        <button type="button" class="trade-chip" data-value="Plumbing">Plumbing</button>
+        <button type="button" class="trade-chip" data-value="Electrical">Electrical</button>
+        <button type="button" class="trade-chip" data-value="Restoration">Restoration</button>
+        <button type="button" class="trade-chip" data-value="Pool / Spa">Pool / Spa</button>
+        <button type="button" class="trade-chip" data-value="Landscaping">Landscaping</button>
+        <button type="button" class="trade-chip" data-value="Pressure washing">Pressure Washing</button>
+        <button type="button" class="trade-chip" data-value="Flooring">Flooring</button>
+        <button type="button" class="trade-chip" data-value="Other home service">Other</button>
+      </div>
+      <input type="hidden" name="trade" id="trade-value" required />
+    </div>
+
+    <!-- Step 3: Location -->
+    <div class="survey-step hidden" data-step="3">
+      <h3 class="font-display text-3xl font-extrabold uppercase leading-tight tracking-tight md:text-4xl">Where are you based?</h3>
+      <p class="mt-2 text-sm text-muted-foreground">City and state is fine.</p>
+      <div class="mt-8">
+        <label class="block">
+          <span class="text-sm font-semibold">City, State</span>
+          <input type="text" name="city" required autocomplete="address-level2" placeholder="e.g. Port St. Lucie, FL" class="survey-input mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 4: Problem -->
+    <div class="survey-step hidden" data-step="4">
+      <h3 class="font-display text-3xl font-extrabold uppercase leading-tight tracking-tight md:text-4xl">What's your biggest problem right now?</h3>
+      <p class="mt-2 text-sm text-muted-foreground">Phones quiet? Rankings slipping? Reviews stuck? Tell us in a sentence or two.</p>
+      <div class="mt-8">
+        <textarea name="message" required rows="5" placeholder="What's going on..." class="survey-input w-full rounded-md border border-border bg-background px-4 py-3 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+      </div>
+    </div>
+
+    <!-- Step 5: Contact -->
+    <div class="survey-step hidden" data-step="5">
+      <h3 class="font-display text-3xl font-extrabold uppercase leading-tight tracking-tight md:text-4xl">Last step. How do we reach you?</h3>
+      <p class="mt-2 text-sm text-muted-foreground">We reply within one business day.</p>
+      <div class="mt-8 space-y-5">
+        <label class="block">
+          <span class="text-sm font-semibold">Phone</span>
+          <input type="tel" name="phone" required autocomplete="tel" class="survey-input mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold">Email</span>
+          <input type="email" name="email" required autocomplete="email" class="survey-input mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Error message -->
+    <p id="survey-error" class="hidden text-sm font-semibold text-red-600"></p>
+
+    <!-- Navigation -->
+    <div class="flex items-center justify-between gap-3 pt-4">
+      <button type="button" id="btn-back" class="btn-outline h-12 px-5 text-sm invisible">Back</button>
+      <button type="button" id="btn-next" class="btn-primary h-12 flex-1 text-sm">Continue</button>
+      <button type="submit" id="btn-submit" class="btn-primary hidden h-12 flex-1 text-sm">Send Application</button>
+    </div>
+  </form>
+
+  <!-- Success state -->
+  <div id="survey-success" class="hidden rounded-md border border-primary/30 bg-primary/5 p-8 text-center">
+    <p class="font-display text-4xl font-extrabold uppercase text-primary">Got it.</p>
+    <p class="mt-3 text-base text-muted-foreground">Thanks for applying. We will reach out within one business day.</p>
   </div>
-  <label class="block">
-    <span class="text-sm font-semibold">What do you do?</span>
-    <select name="trade" class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
-      <option>HVAC</option>
-      <option>Roofing</option>
-      <option>Plumbing</option>
-      <option>Electrical</option>
-      <option>Restoration</option>
-      <option>Pool / Spa</option>
-      <option>Landscaping</option>
-      <option>Pressure washing</option>
-      <option>Flooring</option>
-      <option>Other home service</option>
-    </select>
-  </label>
-  <label class="block">
-    <span class="text-sm font-semibold">Where are you located?</span>
-    <input type="text" name="city" placeholder="City, State" class="mt-2 h-12 w-full rounded-md border border-border bg-background px-4 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20" />
-  </label>
-  <label class="block">
-    <span class="text-sm font-semibold">What is your biggest problem right now?</span>
-    <textarea name="message" rows="4" class="mt-2 w-full rounded-md border border-border bg-background px-4 py-3 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
-  </label>
-  <button type="submit" class="btn-primary w-full">Apply Now</button>
-  <p id="apply-form-status" class="text-xs text-muted-foreground">We reply within one business day.</p>
-</form>
+</div>
+
+<style>
+  .trade-chip {
+    padding: 1rem;
+    border: 2px solid hsl(var(--border));
+    border-radius: 0.5rem;
+    background: hsl(var(--background));
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+  .trade-chip:hover {
+    border-color: hsl(var(--primary));
+    transform: translateY(-1px);
+  }
+  .trade-chip.active {
+    border-color: hsl(var(--primary));
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+  .survey-step {
+    animation: step-in 0.35s ease;
+  }
+  @keyframes step-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
 
 <script is:inline>
   (function () {
+    const root = document.getElementById('apply-survey');
+    if (!root) return;
     const form = document.getElementById('apply-form');
-    if (!form) return;
-    const status = document.getElementById('apply-form-status');
-    const btn = form.querySelector('button[type="submit"]');
-    form.addEventListener('submit', async function (e) {
+    const steps = root.querySelectorAll('.survey-step');
+    const totalSteps = steps.length;
+    const btnBack = document.getElementById('btn-back');
+    const btnNext = document.getElementById('btn-next');
+    const btnSubmit = document.getElementById('btn-submit');
+    const bar = document.getElementById('step-bar');
+    const label = document.getElementById('step-label');
+    const percent = document.getElementById('step-percent');
+    const errorEl = document.getElementById('survey-error');
+    const successEl = document.getElementById('survey-success');
+    const webhook = root.getAttribute('data-webhook');
+    let current = 1;
+
+    function showStep(n) {
+      steps.forEach((s) => {
+        const step = parseInt(s.getAttribute('data-step'), 10);
+        s.classList.toggle('hidden', step !== n);
+      });
+      const pct = Math.round((n / totalSteps) * 100);
+      bar.style.width = pct + '%';
+      label.textContent = 'Step ' + n + ' of ' + totalSteps;
+      percent.textContent = pct + '%';
+      btnBack.classList.toggle('invisible', n === 1);
+      btnNext.classList.toggle('hidden', n === totalSteps);
+      btnSubmit.classList.toggle('hidden', n !== totalSteps);
+      errorEl.classList.add('hidden');
+      const firstInput = steps[n - 1].querySelector('input:not([type=hidden]), textarea');
+      if (firstInput) setTimeout(() => firstInput.focus(), 50);
+    }
+
+    function validateStep(n) {
+      const step = steps[n - 1];
+      const required = step.querySelectorAll('[required]');
+      for (const field of required) {
+        if (!field.value || !field.value.trim()) {
+          errorEl.textContent = 'Please fill this in to continue.';
+          errorEl.classList.remove('hidden');
+          if (field.type !== 'hidden') field.focus();
+          return false;
+        }
+        if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)) {
+          errorEl.textContent = 'That email looks off. Try again.';
+          errorEl.classList.remove('hidden');
+          field.focus();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    btnNext.addEventListener('click', () => {
+      if (!validateStep(current)) return;
+      if (current < totalSteps) {
+        current++;
+        showStep(current);
+      }
+    });
+
+    btnBack.addEventListener('click', () => {
+      if (current > 1) {
+        current--;
+        showStep(current);
+      }
+    });
+
+    // Trade chip selection
+    const chips = root.querySelectorAll('.trade-chip');
+    const tradeInput = document.getElementById('trade-value');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.remove('active'));
+        chip.classList.add('active');
+        tradeInput.value = chip.getAttribute('data-value');
+        setTimeout(() => btnNext.click(), 220);
+      });
+    });
+
+    // Enter key advances
+    form.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        if (current < totalSteps) btnNext.click();
+        else btnSubmit.click();
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const webhook = form.getAttribute('data-webhook');
+      if (!validateStep(current)) return;
       const data = Object.fromEntries(new FormData(form).entries());
       data.source = 'localthrivemedia.com';
       data.submitted_at = new Date().toISOString();
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = 'Sending...';
       try {
         await fetch(webhook, {
           method: 'POST',
@@ -70,12 +239,18 @@ const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data),
         });
-        form.innerHTML = '<div class="rounded-md border border-primary/30 bg-primary/5 p-6 text-center"><p class="font-display text-2xl font-extrabold uppercase text-primary">Got it.</p><p class="mt-2 text-sm text-muted-foreground">We will reach out within one business day.</p></div>';
+        form.classList.add('hidden');
+        document.querySelector('#apply-survey > div').classList.add('hidden');
+        btnBack.parentElement.classList.add('hidden');
+        successEl.classList.remove('hidden');
       } catch (err) {
-        btn.disabled = false;
-        btn.textContent = 'Apply Now';
-        if (status) status.textContent = 'Something went wrong. Please email matt@localthrivemedia.com.';
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Send Application';
+        errorEl.textContent = 'Something went wrong. Please email matt@localthrivemedia.com.';
+        errorEl.classList.remove('hidden');
       }
     });
+
+    showStep(1);
   })();
 </script>

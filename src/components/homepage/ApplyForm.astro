@@ -1,6 +1,7 @@
 ---
+const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR/webhook-trigger/39b85e92-6a11-4c45-96c2-c972a89df395';
 ---
-<form class="space-y-5" method="post" action="#">
+<form id="apply-form" class="space-y-5" data-webhook={WEBHOOK}>
   <div class="grid gap-5 md:grid-cols-2">
     <label class="block">
       <span class="text-sm font-semibold">Your name</span>
@@ -45,5 +46,36 @@
     <textarea name="message" rows="4" class="mt-2 w-full rounded-md border border-border bg-background px-4 py-3 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
   </label>
   <button type="submit" class="btn-primary w-full">Apply Now</button>
-  <p class="text-xs text-muted-foreground">We reply within one business day.</p>
+  <p id="apply-form-status" class="text-xs text-muted-foreground">We reply within one business day.</p>
 </form>
+
+<script is:inline>
+  (function () {
+    const form = document.getElementById('apply-form');
+    if (!form) return;
+    const status = document.getElementById('apply-form-status');
+    const btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const webhook = form.getAttribute('data-webhook');
+      const data = Object.fromEntries(new FormData(form).entries());
+      data.source = 'localthrivemedia.com';
+      data.submitted_at = new Date().toISOString();
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        await fetch(webhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        form.innerHTML = '<div class="rounded-md border border-primary/30 bg-primary/5 p-6 text-center"><p class="font-display text-2xl font-extrabold uppercase text-primary">Got it.</p><p class="mt-2 text-sm text-muted-foreground">We will reach out within one business day.</p></div>';
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Apply Now';
+        if (status) status.textContent = 'Something went wrong. Please email matt@localthrivemedia.com.';
+      }
+    });
+  })();
+</script>

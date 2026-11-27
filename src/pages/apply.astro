@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Apply from '../components/homepage/Apply.astro';
+
+const TITLE = 'Apply to Work With Us | Local Thrive Media';
+const DESC = 'Tell us about your service business. We reply within one business day.';
+---
+<Layout title={TITLE} description={DESC}>
+  <Nav />
+  <main>
+    <Apply />
+  </main>
+  <Footer />
+</Layout>

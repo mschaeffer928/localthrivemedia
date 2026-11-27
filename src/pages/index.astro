@@ -11,12 +11,10 @@ import HowItWorks from '../components/homepage/HowItWorks.astro';
 import About from '../components/homepage/About.astro';
 import Apply from '../components/homepage/Apply.astro';
 import FinalCTA from '../components/homepage/FinalCTA.astro';
-import { SITE } from '../lib/site-config';
 
 const TITLE = 'Marketing Agency for Service Businesses | Local Thrive Media';
 const DESC = 'Local Thrive Media helps service businesses get more jobs from AI recommendations and Google. Done-for-you marketing, month to month.';
 ---
-
 <Layout title={TITLE} description={DESC}>
   <Nav />
   <main>
@@ -31,27 +29,4 @@ const DESC = 'Local Thrive Media helps service businesses get more jobs from AI 
     <FinalCTA />
   </main>
   <Footer />
-
-  <!-- Mobile sticky bar -->
-  <div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-1 gap-2 border-t border-border bg-background p-2 md:hidden">
-    <a href="#apply" class="btn-primary h-12 text-sm">Apply Now</a>
-  </div>
-
-  <script is:inline>
-    document.addEventListener('DOMContentLoaded', () => {
-      const els = document.querySelectorAll('.reveal');
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
-      els.forEach((el, i) => {
-        el.style.transitionDelay = `${Math.min(i * 40, 240)}ms`;
-        io.observe(el);
-      });
-    });
-  </script>
 </Layout>

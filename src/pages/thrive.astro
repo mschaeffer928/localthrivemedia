@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Thrive from '../components/homepage/Thrive.astro';
+import FinalCTA from '../components/homepage/FinalCTA.astro';
+
+const TITLE = 'The THRIVE Promise | Local Thrive Media';
+const DESC = 'How a Local Thrive Media client feels: Trusted, Heard, Respected, Informed, Valued, Empowered.';
+---
+<Layout title={TITLE} description={DESC}>
+  <Nav />
+  <main>
+    <Thrive />
+    <FinalCTA />
+  </main>
+  <Footer />
+</Layout>

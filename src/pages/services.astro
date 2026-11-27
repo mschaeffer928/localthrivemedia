@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Services from '../components/homepage/Services.astro';
+import Trades from '../components/homepage/Trades.astro';
+import HowItWorks from '../components/homepage/HowItWorks.astro';
+import FinalCTA from '../components/homepage/FinalCTA.astro';
+
+const TITLE = 'Services | Local Thrive Media';
+const DESC = 'What Local Thrive Media does for service businesses: Google Business Profile optimization, AI search visibility, reviews, local SEO, directories, and follow-up automation.';
+---
+<Layout title={TITLE} description={DESC}>
+  <Nav />
+  <main>
+    <Services />
+    <HowItWorks />
+    <Trades />
+    <FinalCTA />
+  </main>
+  <Footer />
+</Layout>

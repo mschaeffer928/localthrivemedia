@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import About from '../components/homepage/About.astro';
+import FinalCTA from '../components/homepage/FinalCTA.astro';
+
+const TITLE = 'About | Local Thrive Media';
+const DESC = 'Matt Schaeffer runs Local Thrive Media. A done-for-you marketing agency for service businesses.';
+---
+<Layout title={TITLE} description={DESC}>
+  <Nav />
+  <main>
+    <About />
+    <FinalCTA />
+  </main>
+  <Footer />
+</Layout>

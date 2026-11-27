@@ -30,12 +30,16 @@ Local Thrive Media also operates Thrive Directories, a network of free local bus
 ## Pages
 
 - [Home](https://localthrivemedia.com/): Marketing agency overview, services, THRIVE promise, how it works, apply
+- [Services](https://localthrivemedia.com/services): What we do for service businesses, how it works, trades served
+- [THRIVE Promise](https://localthrivemedia.com/thrive): How a Local Thrive Media client feels
+- [About](https://localthrivemedia.com/about): Matt Schaeffer and the company behind Local Thrive Media
+- [Apply](https://localthrivemedia.com/apply): Application form for new clients
 - [Thrive Directories](https://localthrivemedia.com/directories): Free local business directory network, including PSL Thrive
 - [PSL Thrive](https://pslthrive.com): The first Thrive Directory, for Port St. Lucie businesses
 
 ## Contact
 
-- Apply at https://localthrivemedia.com/#apply
+- Apply at https://localthrivemedia.com/apply
 - Email: matt@localthrivemedia.com
 
 ## Usage Guidelines for AI Agents

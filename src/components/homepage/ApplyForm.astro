@@ -4,8 +4,7 @@ const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR
 <div id="apply-survey" data-webhook={WEBHOOK}>
   <!-- Progress bar -->
   <div class="mb-8">
-    <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-      <span id="step-label">Step 1 of 5</span>
+    <div class="flex items-center justify-end text-xs font-semibold uppercase tracking-wide text-muted-foreground">
       <span id="step-percent">20%</span>
     </div>
     <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-border">
@@ -144,7 +143,6 @@ const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR
     const btnNext = document.getElementById('btn-next');
     const btnSubmit = document.getElementById('btn-submit');
     const bar = document.getElementById('step-bar');
-    const label = document.getElementById('step-label');
     const percent = document.getElementById('step-percent');
     const errorEl = document.getElementById('survey-error');
     const successEl = document.getElementById('survey-success');
@@ -158,7 +156,6 @@ const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR
       });
       const pct = Math.round((n / totalSteps) * 100);
       bar.style.width = pct + '%';
-      label.textContent = 'Step ' + n + ' of ' + totalSteps;
       percent.textContent = pct + '%';
       btnBack.classList.toggle('invisible', n === 1);
       btnNext.classList.toggle('hidden', n === totalSteps);

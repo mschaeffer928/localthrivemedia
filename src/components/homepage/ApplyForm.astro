@@ -183,6 +183,7 @@ const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR
     const webhook = root.getAttribute('data-webhook');
     let current = 1;
 
+    let userInteracted = false;
     function showStep(n) {
       steps.forEach((s) => {
         const step = parseInt(s.getAttribute('data-step'), 10);
@@ -195,8 +196,9 @@ const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR
       btnNext.classList.toggle('hidden', n === totalSteps);
       btnSubmit.classList.toggle('hidden', n !== totalSteps);
       errorEl.classList.add('hidden');
+      if (!userInteracted) return;
       const firstInput = steps[n - 1].querySelector('input:not([type=hidden]), textarea');
-      if (firstInput) setTimeout(() => firstInput.focus(), 50);
+      if (firstInput) setTimeout(() => firstInput.focus({ preventScroll: true }), 50);
     }
 
     function validateStep(n) {
@@ -220,6 +222,7 @@ const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR
     }
 
     btnNext.addEventListener('click', () => {
+      userInteracted = true;
       if (!validateStep(current)) return;
       if (current < totalSteps) {
         current++;
@@ -228,6 +231,7 @@ const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR
     });
 
     btnBack.addEventListener('click', () => {
+      userInteracted = true;
       if (current > 1) {
         current--;
         showStep(current);
@@ -239,6 +243,7 @@ const WEBHOOK = 'https://services.leadconnectorhq.com/hooks/0kk9UT0DASENcJ0AmQUR
     const tradeInput = document.getElementById('trade-value');
     chips.forEach((chip) => {
       chip.addEventListener('click', () => {
+        userInteracted = true;
         chips.forEach((c) => c.classList.remove('active'));
         chip.classList.add('active');
         tradeInput.value = chip.getAttribute('data-value');

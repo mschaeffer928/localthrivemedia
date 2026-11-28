@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'Local Thrive Media',
-  tagline: 'Marketing that makes the phone ring.',
+  tagline: 'Helping Local Businesses Thrive',
   email: 'matt@localthrivemedia.com',
   phone: '+17720000000',
   phoneDisplay: '(772) 000-0000',
